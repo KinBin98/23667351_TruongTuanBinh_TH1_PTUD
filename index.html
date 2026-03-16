@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="CSS/style.css">
+
+    <title>Personal Profile</title>
+
+</head>
+
+<body>
+    <div class="container mt-5">
+        <div class="language-switcher" aria-label="Language switcher">
+            <a href="#" id="lang-vi" class="active" title="Tiếng Việt">VI</a>
+            <span>|</span>
+            <a href="#" id="lang-en" title="English">EN</a>
+        </div>
+
+        <!-- Header -->
+        <div class="profile-header">
+            <h1 data-i18n="profileTitle">TRANG CÁ NHÂN SINH VIÊN</h1>
+        </div>
+
+        <!-- Card -->
+        <div class="card profile-card">
+            <div class="left">
+                <img src="images/avatar.jpg" id="avatar">
+            </div>
+            <div class="right">
+                <h1 style="text-align: center;" data-i18n="infoTitle">BẢNG THÔNG TIN</h1>
+                <hr>
+
+                <table>
+                    <tbody>
+                        <tr>
+                            <div id="full-name">
+                                <th data-i18n="fullNameLabel">Họ tên</th>
+                                <td>
+                                    <th>Trương Tuấn Bình</th>
+                                </td>
+                            </div>
+                        </tr>
+
+                        <tr hidden="true">
+                            <div id="student-id">
+                                <th data-i18n="studentIdLabel">MSSV</th>
+                                <td>
+                                    <th>23667351</th>
+                                </td>
+                            </div>
+                        </tr>
+
+                        <tr>
+                            <div id="email">
+                                <th data-i18n="emailLabel">Email</th>
+                                <td>
+                                    <th>tuanbinh30052005@gmail.com</th>
+                                </td>
+                            </div>
+                        </tr>
+
+                        <tr>
+                            <div>
+                                <th data-i18n="majorLabel">Ngành</th>
+                                <td>
+                                    <th data-i18n="majorValue">Khoa học dữ liệu</th>
+                                </td>
+                            </div>
+                        </tr>
+
+                        <tr>
+                            <div>
+                                <th data-i18n="schoolLabel">Trường</th>
+                                <td>
+                                    <th data-i18n="schoolValue">Đại học Công nghiệp thành phố HCM</th>
+                                </td>
+                            </div>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <br>
+
+                <div>
+                    <span data-i18n="githubLabel">Github</span>:
+                    <a id="github-link" href="https://github.com/KinBin98"><i> https://github.com/KinBin98</i></a>
+                </div>
+
+                <div>
+                    <span data-i18n="linkedinLabel">LinkedIn</span>:
+                    <a id="linkedin-link" href="https://www.linkedin.com/in/b%C3%ACnh-tu%E1%BA%A5n-4204b2322/"><i>  https://www.linkedin.com/in/b%C3%ACnh-tu%E1%BA%A5n-4204b2322/</i></a>
+                </div>
+
+                <br>
+
+                <h3 data-i18n="hobbiesTitle">Sở thích</h3>
+
+                <div id="hobbies">
+                    <ul>
+                        <li data-i18n="hobbyCooking">Nghe nhạc</li>
+                        <li data-i18n="hobbyCoding">Lập trình web</li>
+                        <li data-i18n="hobbyTravel">Du lịch</li>
+                        <li data-i18n="hobbyReading">Đọc sách công nghệ, tiểu thuyết</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const dictionary = {
+            vi: {
+                profileTitle: "TRANG CÁ NHÂN SINH VIÊN",
+                infoTitle: "BẢNG THÔNG TIN",
+                fullNameLabel: "Họ tên",
+                studentIdLabel: "MSSV",
+                emailLabel: "Email",
+                majorLabel: "Ngành",
+                majorValue: "Khoa học dữ liệu",
+                schoolLabel: "Trường",
+                schoolValue: "Đại học Công nghiệp thành phố HCM",
+                githubLabel: "Github",
+                linkedinLabel: "LinkedIn",
+                hobbiesTitle: "Sở thích",
+                hobbyCooking: "Nấu ăn",
+                hobbyCoding: "Lập trình",
+                hobbyTravel: "Đi du lịch",
+                hobbyReading: "Đọc sách công nghệ, tiểu thuyết"
+            },
+            en: {
+                profileTitle: "STUDENT PERSONAL PROFILE",
+                infoTitle: "INFORMATION TABLE",
+                fullNameLabel: "Full name",
+                studentIdLabel: "Student ID",
+                emailLabel: "Email",
+                majorLabel: "Major",
+                majorValue: "Data Science",
+                schoolLabel: "University",
+                schoolValue: "Industrial University of Ho Chi Minh City",
+                githubLabel: "Github",
+                linkedinLabel: "LinkedIn",
+                hobbiesTitle: "Hobbies",
+                hobbyCooking: "Cooking",
+                hobbyCoding: "Programming",
+                hobbyTravel: "Traveling",
+                hobbyReading: "Reading tech books and novels"
+            }
+        };
+
+        function switchLanguage(lang) {
+            const i18nElements = document.querySelectorAll("[data-i18n]");
+            i18nElements.forEach((element) => {
+                const key = element.getAttribute("data-i18n");
+                const translatedText = dictionary[lang][key];
+                if (translatedText) {
+                    element.textContent = translatedText;
+                }
+            });
+
+            document.documentElement.lang = lang;
+            document.getElementById("lang-vi").classList.toggle("active", lang === "vi");
+            document.getElementById("lang-en").classList.toggle("active", lang === "en");
+        }
+
+        document.getElementById("lang-vi").addEventListener("click", (event) => {
+            event.preventDefault();
+            switchLanguage("vi");
+        });
+
+        document.getElementById("lang-en").addEventListener("click", (event) => {
+            event.preventDefault();
+            switchLanguage("en");
+        });
+    </script>
+</body>
+
+</html>
